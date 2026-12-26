@@ -1,0 +1,1079 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="theme-color" content="#FAF7F2" />
+  <meta name="description" content="Камерный клуб медленного чтения «Лист»: 1 книга в месяц, тёплый круг до 8 человек и журнальный PDF-буклет для твоих заметок." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Лист · Камерный клуб медленного чтения" />
+  <meta property="og:description" content="Одна сильная книга в месяц, круг до 8 человек без гонки и штрафов и журнальный PDF-буклет для заметок." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236B2331'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='36' fill='%23FAF7F2'%3E%D0%9B%3C/text%3E%3C/svg%3E" />
+  <title>Лист · Камерный клуб медленного чтения (учебный сайт)</title>
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #F3EDE2;
+      --border: #DFD3C3;
+      --ink: #232120;
+      --muted: #635D57;
+      --gold: #B4935A;
+      --burgundy: #6B2331;
+      --burgundy-hover: #561A26;
+      --chocolate: #4A352C;
+      --powder: #E6D3CE;
+      --radius-outer: 28px;
+      --radius-inner: 20px;
+      --radius-item: 14px;
+      --ease-fluid: cubic-bezier(0.32, 0.72, 0, 1);
+      --font-display: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+      --font-body: "Manrope", "Montserrat", "Segoe UI", system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-text-size-adjust: 100%;
+      background: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.62;
+      overflow-x: clip;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0.022;
+      background-image: radial-gradient(var(--chocolate) 0.55px, transparent 0.55px);
+      background-size: 6px 6px;
+    }
+
+    ::selection { background: var(--powder); color: var(--ink); }
+    :focus-visible { outline: 2px solid var(--burgundy); outline-offset: 3px; }
+
+    section[id] { scroll-margin-top: 88px; }
+
+    .container {
+      width: min(1200px, 100% - 40px);
+      margin-inline: auto;
+    }
+
+    /* Floating Island Header (single line, zero duplicate CTA links) */
+    .site-header {
+      position: sticky;
+      top: max(12px, env(safe-area-inset-top));
+      z-index: 30;
+      width: min(1200px, 100% - 32px);
+      margin: 14px auto 0;
+      height: 62px;
+      padding: 0 24px;
+      border-radius: 999px;
+      background: rgba(250, 247, 242, 0.86);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid rgba(223, 211, 195, 0.92);
+      box-shadow: 0 12px 32px -24px rgba(74, 53, 44, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-mark {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      white-space: nowrap;
+      text-underline-offset: 4px;
+      transition: color 240ms var(--ease-fluid);
+    }
+
+    .mobile-anchor {
+      display: none;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 4px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .nav-links a:hover { color: var(--ink); text-decoration: underline; }
+    }
+
+    /* Screen 1: Editorial Split Hero */
+    .hero-section {
+      min-height: calc(100svh - 80px);
+      display: grid;
+      align-items: center;
+      padding: 40px 0 64px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(32px, 5vw, 72px);
+      align-items: center;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.35rem, 4.7vw, 3.85rem);
+      line-height: 1.07;
+      letter-spacing: -0.025em;
+      font-weight: 500;
+      margin: 0 0 20px;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    h1 em {
+      font-style: italic;
+      font-weight: 500;
+      color: var(--burgundy);
+      display: inline-block;
+      padding-bottom: 3px;
+    }
+
+    .hero-sub {
+      margin: 0 0 32px;
+      font-size: 1.06rem;
+      color: var(--muted);
+      max-width: 44ch;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      gap: 12px;
+      border-radius: 999px;
+      padding: 13px 24px;
+      font: 600 0.95rem/1 var(--font-body);
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: transform 110ms ease-out, background-color 280ms var(--ease-fluid), border-color 280ms var(--ease-fluid), opacity 200ms ease;
+    }
+
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+
+    .btn-primary {
+      background: var(--burgundy);
+      color: var(--bg);
+      border-color: var(--burgundy);
+    }
+
+    .btn-primary:disabled { opacity: 0.42; cursor: not-allowed; }
+
+    .btn-cta { padding: 8px 8px 8px 26px; gap: 16px; }
+
+    .btn-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(250, 247, 242, 0.16);
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      transition: transform 320ms var(--ease-fluid), background-color 320ms var(--ease-fluid);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn-primary:hover:not(:disabled) { background: var(--burgundy-hover); }
+      .btn-cta:hover .btn-icon { transform: translate(2px, -2px) scale(1.06); background: rgba(250, 247, 242, 0.25); }
+      .btn-ghost:hover { border-color: var(--gold); background: var(--surface); }
+    }
+
+    .bezel-outer {
+      background: rgba(223, 211, 195, 0.36);
+      border: 1px solid rgba(180, 147, 90, 0.4);
+      border-radius: var(--radius-outer);
+      padding: 8px;
+      box-shadow: 0 28px 64px -32px rgba(74, 53, 44, 0.24);
+    }
+
+    .edition-plate {
+      background:
+        radial-gradient(circle at 85% 18%, rgba(180, 147, 90, 0.22), transparent 52%),
+        linear-gradient(155deg, #4A352C 0%, #37251E 100%);
+      color: var(--bg);
+      border-radius: var(--radius-inner);
+      padding: clamp(24px, 3.4vw, 40px);
+      min-height: 440px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(250, 247, 242, 0.1);
+    }
+
+    .plate-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      color: rgba(250, 247, 242, 0.74);
+      border-bottom: 1px solid rgba(250, 247, 242, 0.16);
+      padding-bottom: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .plate-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 2.5vw, 2.25rem);
+      line-height: 1.15;
+      font-weight: 500;
+      margin: 24px 0 14px;
+      color: var(--bg);
+      text-wrap: balance;
+    }
+
+    .plate-note {
+      margin: 0;
+      color: rgba(250, 247, 242, 0.82);
+      font-size: 0.95rem;
+      max-width: 36ch;
+    }
+
+    .plate-facts {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(250, 247, 242, 0.16);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .plate-fact strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: clamp(1.1rem, 2vw, 1.35rem);
+      font-weight: 500;
+      color: #F3EDE2;
+      line-height: 1.15;
+    }
+
+    .plate-fact span {
+      display: block;
+      font-size: 0.76rem;
+      color: rgba(250, 247, 242, 0.7);
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+
+    .band { padding: clamp(64px, 8vw, 114px) 0; }
+
+    .reveal-block { transition: transform 520ms var(--ease-fluid), opacity 520ms var(--ease-fluid); }
+    .reveal-block.is-pending { opacity: 0.94; transform: translateY(10px); }
+
+    .section-h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      font-weight: 500;
+      margin: 0 0 18px;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .section-lead {
+      margin: 0;
+      color: var(--muted);
+      max-width: 54ch;
+      font-size: 1.02rem;
+    }
+
+    /* Screen 2: Editorial Manifesto Split + Hairline Rows */
+    .principles-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: clamp(32px, 5vw, 72px);
+      align-items: start;
+    }
+
+    .principles-list { border-top: 1px solid var(--border); }
+
+    .principle-row {
+      padding: 26px 0;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      gap: 8px;
+    }
+
+    .principle-row h3 {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      line-height: 1.2;
+      font-weight: 500;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .principle-row p { margin: 0; color: var(--muted); max-width: 52ch; }
+
+    /* Screen 3: Asymmetric 4-Tile Bento with Surface Diversity */
+    .bento-grid {
+      margin-top: 36px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 20px;
+    }
+
+    .bento-row-2 {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: 0.78fr 1.22fr;
+      gap: 20px;
+    }
+
+    .bento-tile {
+      border-radius: var(--radius-inner);
+      padding: clamp(24px, 3vw, 34px);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 12px;
+    }
+
+    .bento-tile.tint-powder {
+      background: rgba(230, 211, 206, 0.42);
+      border-color: rgba(180, 147, 90, 0.35);
+    }
+
+    .bento-tile.tint-dark {
+      background: var(--chocolate);
+      border-color: var(--chocolate);
+      color: var(--bg);
+    }
+
+    .bento-tile.tint-dark p { color: rgba(250, 247, 242, 0.82); }
+    .bento-tile.tint-ivory { background: var(--bg); border-color: var(--gold); }
+
+    .bento-tile h3 {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 500;
+      line-height: 1.2;
+      margin: 0;
+    }
+
+    .bento-tile p { margin: 0; color: var(--muted); max-width: 46ch; }
+
+    /* Screen 4: 2-Column Editorial Matcher */
+    .matcher-layout {
+      display: grid;
+      grid-template-columns: 0.82fr 1.18fr;
+      gap: clamp(28px, 4.5vw, 56px);
+      align-items: start;
+    }
+
+    .formats-mini { margin-top: 28px; border-top: 1px solid var(--border); }
+
+    .format-mini-row {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .format-mini-row strong {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .format-mini-row span {
+      font-size: 0.9rem;
+      color: var(--burgundy);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .matcher-inner {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-inner);
+      padding: clamp(22px, 3.6vw, 38px);
+    }
+
+    .matcher-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .matcher-counter {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      height: 3px;
+      background: var(--surface);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 33.33%;
+      background: linear-gradient(90deg, var(--gold), var(--burgundy));
+      transition: width 380ms var(--ease-fluid);
+    }
+
+    .matcher-q {
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 2.4vw, 1.65rem);
+      font-weight: 500;
+      line-height: 1.2;
+      margin: 0 0 16px;
+    }
+
+    .opt-list { display: grid; gap: 12px; }
+
+    .site-opt {
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-item);
+      padding: 15px 18px;
+      font: inherit;
+      color: var(--ink);
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 20px 1fr;
+      gap: 14px;
+      align-items: start;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: transform 110ms ease-out, border-color 240ms var(--ease-fluid), background-color 240ms var(--ease-fluid);
+    }
+
+    .site-opt:active { transform: scale(0.985); }
+
+    .radio-ring {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: var(--bg);
+      display: grid;
+      place-items: center;
+    }
+
+    .radio-ring::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--bg);
+      transform: scale(0);
+      transition: transform 220ms var(--ease-fluid);
+    }
+
+    .site-opt.is-selected {
+      border-color: var(--burgundy);
+      background: rgba(230, 211, 206, 0.45);
+    }
+
+    .site-opt.is-selected .radio-ring { border-color: var(--burgundy); background: var(--burgundy); }
+    .site-opt.is-selected .radio-ring::after { transform: scale(1); }
+
+    .opt-t { display: block; font-weight: 600; margin-bottom: 2px; }
+    .opt-d { display: block; font-size: 0.9rem; color: var(--muted); line-height: 1.45; }
+
+    .matcher-hint { margin-top: 14px; font-size: 0.88rem; color: var(--muted); min-height: 24px; }
+
+    .matcher-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .matcher-actions-left { display: flex; gap: 8px; flex-wrap: wrap; }
+    .matcher-actions .btn-primary { margin-left: auto; }
+
+    .res-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-item);
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+
+    .res-box h3 {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 500;
+      margin: 0 0 6px;
+    }
+
+    .res-price {
+      margin: 0 0 12px;
+      font-weight: 600;
+      color: var(--burgundy);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .res-note {
+      margin: 12px 0 0;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(230, 211, 206, 0.45);
+      border: 1px solid rgba(180, 147, 90, 0.35);
+      font-size: 0.88rem;
+      color: var(--chocolate);
+    }
+
+    .res-summary {
+      margin: 14px 0 0;
+      padding: 12px 0 0;
+      border-top: 1px solid var(--border);
+      list-style: none;
+      display: grid;
+      gap: 5px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Screen 5: FAQ Accordion + Dark Chocolate Footer */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 0.82fr 1.18fr;
+      gap: clamp(28px, 4.5vw, 56px);
+      align-items: start;
+    }
+
+    .faq-list { border-top: 1px solid var(--border); }
+
+    details { border-bottom: 1px solid var(--border); padding: 20px 0; }
+
+    summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-family: var(--font-display);
+      font-size: 1.28rem;
+      font-weight: 500;
+      color: var(--ink);
+      user-select: none;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    summary::after {
+      content: "+";
+      font-family: var(--font-body);
+      font-size: 1.3rem;
+      color: var(--gold);
+      flex-shrink: 0;
+      transition: transform 240ms var(--ease-fluid);
+    }
+
+    details[open] summary::after { transform: rotate(45deg); color: var(--burgundy); }
+    details p { margin: 12px 0 0; color: var(--muted); max-width: 62ch; }
+
+    .site-footer {
+      background: var(--chocolate);
+      color: rgba(250, 247, 242, 0.88);
+      padding: 48px 0 max(44px, env(safe-area-inset-bottom));
+      margin-top: 32px;
+    }
+
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-brand { font-family: var(--font-display); font-size: 1.45rem; color: var(--bg); }
+    .footer-note { margin: 0; font-size: 0.88rem; color: rgba(250, 247, 242, 0.74); max-width: 56ch; }
+
+    @media (hover: hover) and (pointer: fine) {
+      .site-opt:hover { border-color: var(--gold); background: #F6F1E8; }
+      .site-opt.is-selected:hover { border-color: var(--burgundy); background: rgba(230, 211, 206, 0.54); }
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid, .principles-grid, .bento-grid, .bento-row-2, .matcher-layout, .faq-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .mobile-anchor { display: inline-flex; }
+      .site-header { position: relative; top: auto; }
+      .hero-section { min-height: auto; padding: 24px 0 52px; }
+      .edition-plate { min-height: auto; }
+    }
+
+    @media (max-width: 520px) {
+      .site-header { height: 52px; padding: 0 18px; width: calc(100% - 24px); margin-top: 10px; }
+      .container { width: calc(100% - 32px); }
+      .bezel-outer { padding: 6px; border-radius: 22px; }
+      .edition-plate, .matcher-inner { border-radius: 16px; padding: 20px 18px; }
+      .plate-title { margin: 18px 0 10px; }
+      .plate-facts { margin-top: 18px; padding-top: 14px; gap: 8px; }
+      .matcher-actions { flex-direction: column-reverse; align-items: stretch; }
+      .matcher-actions-left { flex-direction: column; width: 100%; }
+      .matcher-actions .btn-primary { margin-left: 0; }
+      .btn { width: 100%; }
+      .btn-cta { justify-content: space-between; }
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      .site-header { background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal-block, .reveal-block.is-pending { opacity: 1 !important; transform: none !important; }
+      *, *::before, *::after { transition: opacity 150ms ease !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand-mark" href="#hero">Лист</a>
+    <nav class="nav-links" aria-label="Разделы страницы">
+      <a href="#principles">Принципы</a>
+      <a href="#month">Один месяц</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+    <a class="mobile-anchor" href="#faq">Вопросы</a>
+  </header>
+
+  <main>
+    <section id="hero" class="hero-section">
+      <div class="container hero-grid">
+        <div>
+          <h1>Камерный клуб <em>медленного</em> чтения</h1>
+          <p class="hero-sub">Одна сильная книга в месяц, тёплый круг до восьми человек и журнальный PDF-буклет для твоих заметок.</p>
+          <a class="btn btn-primary btn-cta" href="#matcher">
+            <span>Подобрать формат</span>
+            <span class="btn-icon" aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div class="bezel-outer">
+          <div class="edition-plate" aria-label="Карточка сезонного выпуска клуба Лист">
+            <div class="plate-meta">
+              <span>Лист · учебное издание</span>
+              <span>Сезон 01</span>
+            </div>
+            <div>
+              <div class="plate-title">Чтение без гонки, штрафов и чувства вины</div>
+              <p class="plate-note">На встречу можно прийти даже с половиной прочитанной книги. Главное здесь не скорость, а живой разговор.</p>
+            </div>
+            <div class="plate-facts">
+              <div class="plate-fact"><strong>1 книга</strong><span>в месяц</span></div>
+              <div class="plate-fact"><strong>до 8</strong><span>в кругу</span></div>
+              <div class="plate-fact"><strong>2 встречи</strong><span>по 75 мин</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="principles" class="band reveal-block">
+      <div class="container principles-grid">
+        <div>
+          <h2 class="section-h2">Почему без спешки остаётся больше смысла</h2>
+          <p class="section-lead">Многие книжные клубы превращают чтение в соревнование. В учебном клубе «Лист» мы держим другой ритм, в котором слышно себя и друг друга.</p>
+        </div>
+
+        <div class="principles-list">
+          <article class="principle-row">
+            <h3>Одна книга вместо марафона на пятьдесят томов</h3>
+            <p>За месяц текст успевает откликнуться в обычной жизни, а не пролетает мимо ради галочки в таблице отчётов.</p>
+          </article>
+          <article class="principle-row">
+            <h3>Камерный круг, где спокойно слышно каждую</h3>
+            <p>В группе до восьми человек не нужно перебивать и спешить. Даже если ты больше любишь слушать, тебе здесь комфортно.</p>
+          </article>
+          <article class="principle-row">
+            <h3>Право не дочитать до финала</h3>
+            <p>Если неделя выдалась плотной, ты всё равно приходишь на встречу с теми главами, которые успела прожить.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="month" class="band reveal-block">
+      <div class="container">
+        <h2 class="section-h2">Как устроен один месяц в клубе</h2>
+        <p class="section-lead">Четыре спокойные точки опоры помогают не бросить книгу на середине и сохранить важные мысли.</p>
+
+        <div class="bento-grid">
+          <article class="bento-tile tint-ivory">
+            <h3>Книга месяца и журнальный PDF-буклет</h3>
+            <p>В первый день ты получаешь название книги и аккуратный буклет с вопросами к главам и полями для личных заметок.</p>
+          </article>
+          <article class="bento-tile tint-powder">
+            <h3>Свободный темп чтения</h3>
+            <p>Читаешь тогда, когда появляется тихий час. Без ежедневных отчётов и навязчивых напоминаний.</p>
+          </article>
+        </div>
+
+        <div class="bento-row-2">
+          <article class="bento-tile tint-dark">
+            <h3>Две живые онлайн-встречи</h3>
+            <p>Первая беседа в середине книги и тёплый разговор после финала (по 75 минут). Можно участвовать голосом или слушать с чашкой чая.</p>
+          </article>
+          <article class="bento-tile">
+            <h3>Личные заметки, к которым приятно вернуться</h3>
+            <p>В конце месяца у тебя остаётся не чужой сухой конспект, а твоя собственная история встречи с книгой.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="matcher" class="band reveal-block">
+      <div class="container matcher-layout">
+        <div>
+          <h2 class="section-h2">Примерь свой формат за три шага</h2>
+          <p class="section-lead">Вместо длинной анкеты ответь на три простых вопроса. Страница сразу покажет подходящий учебный формат и соберёт текст сообщения.</p>
+
+          <div class="formats-mini" aria-label="Учебные форматы клуба Лист">
+            <div class="format-mini-row"><strong>Тихий читатель</strong><span>1 900 ₽ / мес</span></div>
+            <div class="format-mini-row"><strong>Камерный круг</strong><span>3 400 ₽ / мес</span></div>
+            <div class="format-mini-row"><strong>Сезонное издание</strong><span>9 200 ₽ / 3 мес</span></div>
+          </div>
+        </div>
+
+        <div class="bezel-outer">
+          <div class="matcher-inner" aria-live="polite">
+            <div class="matcher-head">
+              <strong>Подбор формата «Лист»</strong>
+              <span id="site-counter" class="matcher-counter">Шаг 1 из 3</span>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div id="site-progress" class="progress-fill"></div>
+            </div>
+            <div id="site-step-view"></div>
+            <div id="site-hint" class="matcher-hint">Выбери один вариант, чтобы перейти дальше.</div>
+            <div id="site-actions" class="matcher-actions">
+              <button id="site-back-btn" class="btn btn-ghost hidden" type="button">Назад</button>
+              <button id="site-next-btn" class="btn btn-primary" type="button" disabled>Дальше</button>
+            </div>
+            <div id="site-result-view" class="hidden"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="band reveal-block">
+      <div class="container faq-grid">
+        <div>
+          <h2 class="section-h2">Частые вопросы перед первым кругом</h2>
+          <p class="section-lead">Четыре честных ответа на сомнения, которые обычно возникают перед первым книжным клубом.</p>
+        </div>
+
+        <div class="faq-list">
+          <details>
+            <summary>Можно ли прийти на встречу, если я не успела дочитать книгу?</summary>
+            <p>Да, это одно из главных правил клуба. Можно прийти с половиной прочитанной книги, послушать других и поделиться тем, что уже успело откликнуться.</p>
+          </details>
+          <details>
+            <summary>Что делать, если я стесняюсь камеры и не люблю выступать перед большой аудиторией?</summary>
+            <p>В каждом кругу до восьми человек. Здесь нет экзамена и строгой очереди: можно подключиться с выключенной камерой, делиться одной цитатой или просто быть рядом и слушать.</p>
+          </details>
+          <details>
+            <summary>Можно ли участвовать без созвонов, только с PDF-буклетом?</summary>
+            <p>Да, для этого создан формат «Тихий читатель» (учебная цена 1 900 ₽ в месяц): ты получаешь книгу месяца и журнальный PDF-буклет с вопросами для личных заметок.</p>
+          </details>
+          <details>
+            <summary>Есть ли на странице сбор личных данных или скрытые автосписания?</summary>
+            <p>Нет. На странице нет форм с именем, телефоном или почтой и нет никаких автосписаний с карты. Это локальный учебный сайт, а кнопка в конце подбора ведёт на учебную ссылку Telegram.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">Лист · учебный клуб медленного чтения</div>
+      <p class="footer-note">Локальный учебный проект (Волна 3, урок 2.3). Все названия, форматы и цены вымышленные; сайт хранится локально и не публикуется в сети.</p>
+    </div>
+  </footer>
+
+  <script>
+    const STEPS = [
+      {
+        key: 'pace',
+        title: 'Как тебе комфортнее проживать книгу?',
+        options: [
+          { id: 'solo', t: 'Наедине с собой', d: 'Спокойное чтение в своём темпе и вопросы для личных заметок.' },
+          { id: 'circle', t: 'В небольшом тёплом кругу', d: 'Онлайн-группа до 8 человек, где спокойно слышно каждую.' },
+          { id: 'season', t: 'В ритме целого сезона', d: 'Три месяца в постоянном кругу и печатный буклет в плотной обложке.' }
+        ]
+      },
+      {
+        key: 'time',
+        title: 'Когда тебе проще найти час тишины?',
+        options: [
+          { id: 'morning', t: 'Утро выходного дня', d: 'Неспешная беседа с чашкой кофе в спокойном темпе.' },
+          { id: 'evening', t: 'Тихий будний вечер', d: 'Тёплая точка дня после работы и бытовых дел.' },
+          { id: 'async', t: 'Свободный график без созвонов', d: 'Читать и делать заметки тогда, когда есть настроение.' }
+        ]
+      },
+      {
+        key: 'depth',
+        title: 'Что хочется сохранить на память о месяце?',
+        options: [
+          { id: 'pdf', t: 'Журнальный PDF-буклет', d: 'Вопросы к главам и аккуратные поля для твоих мыслей.' },
+          { id: 'live', t: 'PDF-буклет и две живые встречи', d: 'Спокойный диалог в середине книги и после финала.' },
+          { id: 'print', t: 'Печатный буклет на три месяца', d: 'Коллекционное издание для домашней полки и все встречи сезона.' }
+        ]
+      }
+    ];
+
+    const FORMATS = {
+      quiet: {
+        name: 'Тихий читатель',
+        price: '1 900 ₽ / месяц (учебная цена)',
+        desc: 'Книга месяца и журнальный PDF-буклет с вопросами для личных заметок. Свободный темп без привязки к расписанию встреч.'
+      },
+      circle: {
+        name: 'Камерный круг',
+        price: '3 400 ₽ / месяц (учебная цена)',
+        desc: 'Книга месяца, журнальный PDF-буклет и две спокойные онлайн-встречи по 75 минут в мини-группе до 8 человек.'
+      },
+      season: {
+        name: 'Сезонное издание',
+        price: '9 200 ₽ / 3 месяца (учебная цена)',
+        desc: 'Три месяца участия в камерном круге и печатный буклет-путеводитель в плотной обложке.'
+      }
+    };
+
+    const LABELS = {
+      pace: { solo: 'Наедине с собой', circle: 'Камерный круг до 8 человек', season: 'Ритм целого сезона' },
+      time: { morning: 'Утро выходного дня', evening: 'Тихий будний вечер', async: 'Свободный график без созвонов' },
+      depth: { pdf: 'Журнальный PDF-буклет', live: 'PDF-буклет и 2 встречи', print: 'Печатный буклет на 3 месяца' }
+    };
+
+    let idx = 0;
+    const ans = {};
+    const stepEl = document.getElementById('site-step-view');
+    const resEl = document.getElementById('site-result-view');
+    const cntEl = document.getElementById('site-counter');
+    const progEl = document.getElementById('site-progress');
+    const hintEl = document.getElementById('site-hint');
+    const actEl = document.getElementById('site-actions');
+    const backBtn = document.getElementById('site-back-btn');
+    const nextBtn = document.getElementById('site-next-btn');
+
+    function evaluateFormat() {
+      const score = { quiet: 0, circle: 0, season: 0 };
+      if (ans.pace === 'solo') score.quiet += 2;
+      if (ans.pace === 'circle') score.circle += 2;
+      if (ans.pace === 'season') score.season += 2;
+
+      if (ans.time === 'async') score.quiet += 2;
+      else { score.circle += 1; score.season += 1; }
+
+      if (ans.depth === 'pdf') score.quiet += 2;
+      if (ans.depth === 'live') score.circle += 2;
+      if (ans.depth === 'print') score.season += 3;
+
+      let key = 'circle';
+      if (score.season >= score.circle && score.season >= score.quiet && (ans.pace === 'season' || ans.depth === 'print')) {
+        key = 'season';
+      } else if (score.quiet > score.circle && score.quiet >= score.season) {
+        key = 'quiet';
+      }
+
+      let note = '';
+      if (ans.time === 'async' && (ans.pace !== 'solo' || ans.depth !== 'pdf')) {
+        note = 'Ты отметила и свободный график без созвонов, и живой формат. В «Камерном круге» и «Сезонном издании» встречи не обязательны: можно подключаться только тогда, когда есть настроение.';
+      } else if (ans.pace === 'solo' && ans.depth === 'live') {
+        note = 'Если захочется читать в тишине, но иногда приходить просто послушать обсуждение, «Камерный круг» позволяет участвовать в спокойном режиме без обязательных выступлений.';
+      }
+      return { format: FORMATS[key], note };
+    }
+
+    function syncMatcherControls() {
+      const s = STEPS[idx];
+      const chosen = ans[s.key];
+      const btns = Array.from(stepEl.querySelectorAll('.site-opt'));
+      btns.forEach((b, i) => {
+        const sel = b.dataset.id === chosen;
+        b.classList.toggle('is-selected', sel);
+        b.setAttribute('aria-checked', String(sel));
+        b.tabIndex = sel || (!chosen && i === 0) ? 0 : -1;
+      });
+      const ok = Boolean(chosen);
+      nextBtn.disabled = !ok;
+      nextBtn.textContent = idx === STEPS.length - 1 ? 'Показать мой формат' : 'Дальше';
+      backBtn.classList.toggle('hidden', idx === 0);
+      hintEl.textContent = ok ? 'Выбор сохранён. Можно перейти к следующему шагу.' : 'Выбери один вариант, чтобы перейти дальше.';
+    }
+
+    function renderMatcher() {
+      const s = STEPS[idx];
+      cntEl.textContent = `Шаг ${idx + 1} из ${STEPS.length}`;
+      progEl.style.width = `${((idx + 1) / STEPS.length) * 100}%`;
+      stepEl.classList.remove('hidden');
+      actEl.classList.remove('hidden');
+      hintEl.classList.remove('hidden');
+      resEl.classList.add('hidden');
+
+      stepEl.innerHTML = `<h3 class="matcher-q">${s.title}</h3><div class="opt-list" role="radiogroup" aria-label="${s.title}">` +
+        s.options.map(o => `<button type="button" class="site-opt" role="radio" aria-checked="false" data-id="${o.id}">
+          <span class="radio-ring" aria-hidden="true"></span>
+          <span><span class="opt-t">${o.t}</span><span class="opt-d">${o.d}</span></span>
+        </button>`).join('') + `</div>`;
+
+      const btns = Array.from(stepEl.querySelectorAll('.site-opt'));
+      btns.forEach((b, i) => {
+        b.addEventListener('click', () => {
+          ans[s.key] = b.dataset.id;
+          syncMatcherControls();
+        });
+        b.addEventListener('keydown', (e) => {
+          if (['ArrowDown', 'ArrowRight', 'ArrowUp', 'ArrowLeft'].includes(e.key)) {
+            e.preventDefault();
+            const delta = (e.key === 'ArrowDown' || e.key === 'ArrowRight') ? 1 : -1;
+            const target = btns[(i + delta + btns.length) % btns.length];
+            ans[s.key] = target.dataset.id;
+            syncMatcherControls();
+            target.focus();
+          }
+        });
+      });
+
+      syncMatcherControls();
+    }
+
+    function renderResult() {
+      const { format: fmt, note } = evaluateFormat();
+      const text = encodeURIComponent(`Привет! Прошла подбор на учебном сайте клуба «Лист». Выбрала: ${LABELS.pace[ans.pace]}, ${LABELS.time[ans.time]}, ${LABELS.depth[ans.depth]}. Подошёл формат «${fmt.name}» (${fmt.price}).`);
+      cntEl.textContent = 'Готово · 3 из 3';
+      progEl.style.width = '100%';
+      stepEl.classList.add('hidden');
+      actEl.classList.add('hidden');
+      hintEl.classList.add('hidden');
+      resEl.classList.remove('hidden');
+
+      resEl.innerHTML = `
+        <div class="res-box">
+          <h3 id="site-res-name">${fmt.name}</h3>
+          <p class="res-price">${fmt.price}</p>
+          <p style="margin:0; color:var(--ink);">${fmt.desc}</p>
+          ${note ? `<p id="site-conflict-note" class="res-note">${note}</p>` : ''}
+          <ul class="res-summary">
+            <li>Ритм: ${LABELS.pace[ans.pace]}</li>
+            <li>Время: ${LABELS.time[ans.time]}</li>
+            <li>На память: ${LABELS.depth[ans.depth]}</li>
+          </ul>
+        </div>
+        <div class="matcher-actions">
+          <div class="matcher-actions-left">
+            <button id="site-edit-btn" class="btn btn-ghost" type="button">Изменить ответы</button>
+            <button id="site-restart-btn" class="btn btn-ghost" type="button">Пройти заново</button>
+          </div>
+          <a id="site-tg-cta" class="btn btn-primary btn-cta" href="https://t.me/list_club_demo?text=${text}" target="_blank" rel="noopener">
+            <span>Написать в Telegram</span>
+            <span class="btn-icon" aria-hidden="true">↗</span>
+          </a>
+        </div>`;
+
+      document.getElementById('site-edit-btn').addEventListener('click', () => { idx = STEPS.length - 1; renderMatcher(); });
+      document.getElementById('site-restart-btn').addEventListener('click', () => {
+        Object.keys(ans).forEach(k => delete ans[k]);
+        idx = 0;
+        renderMatcher();
+      });
+    }
+
+    backBtn.addEventListener('click', () => { if (idx > 0) { idx -= 1; renderMatcher(); } });
+    nextBtn.addEventListener('click', () => {
+      if (!ans[STEPS[idx].key]) return;
+      if (idx < STEPS.length - 1) { idx += 1; renderMatcher(); }
+      else renderResult();
+    });
+
+    renderMatcher();
+
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const blocks = document.querySelectorAll('.reveal-block');
+      blocks.forEach(el => el.classList.add('is-pending'));
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove('is-pending');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      blocks.forEach(el => obs.observe(el));
+    }
+  </script>
+</body>
+</html>
